@@ -318,6 +318,9 @@ h1,h2,h3{font-family:var(--serif);}
 .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:var(--sans);font-size:17.5px;color:var(--text);background:var(--bg-light);}
 .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid rgba(240,106,15,.25);border-color:var(--orange);}
 .field textarea{min-height:140px;resize:vertical;}
+.form-status{font-size:15.5px;font-weight:600;margin-top:14px;min-height:1.2em;}
+.form-status.ok{color:#1f8a4c;}
+.form-status.err{color:#d9532b;}
 .info-card{background:var(--navy);color:#fff;border-radius:16px;padding:38px;}
 .info-card h4{font-size:14.5px;letter-spacing:2.5px;text-transform:uppercase;color:#ff9d52;margin-bottom:20px;}
 .c-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);font-size:18px;}
@@ -518,19 +521,24 @@ h1,h2,h3{font-family:var(--serif);}
       <div class="form-card">
         <div class="sec-tag">Inquiry</div>
         <div class="sec-title" style="font-size:28px;">Request a Quote</div>
-        <form id="inquiryForm" style="margin-top:28px;">
+        <form id="inquiryForm" method="POST" action="https://formsubmit.co/mpiao5353@outlook.com" style="margin-top:28px;">
+          <input type="hidden" name="_cc" value="lisl1981@163.com,piaominjie1995@hotmail.com">
+          <input type="hidden" name="_subject" value="New inquiry from aojunmachine.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-row">
-            <div class="field"><label>Your Name</label><input type="text" name="name" placeholder="e.g. Alex Morgan"></div>
-            <div class="field"><label>Company</label><input type="text" name="company" placeholder="e.g. Your Company Name"></div>
+            <div class="field"><label for="f-name">Your Name</label><input id="f-name" type="text" name="name" required placeholder="e.g. Alex Morgan"></div>
+            <div class="field"><label for="f-company">Company</label><input id="f-company" type="text" name="company" placeholder="e.g. Your Company Name"></div>
           </div>
           <div class="form-row">
-            <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@company.com"></div>
-            <div class="field"><label>Phone / WhatsApp</label><input type="text" name="phone" placeholder="+1 555 000 0000"></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" required placeholder="you@company.com"></div>
+            <div class="field"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" type="text" name="phone" placeholder="+1 555 000 0000"></div>
           </div>
           <div class="form-row">
-            <div class="field"><label>Country</label><input type="text" name="country" placeholder="e.g. Your Country"></div>
-            <div class="field"><label>Product of Interest</label>
-              <select name="product"><option value="" selected disabled>Select a product or topic…</option><option>Worm Reducer</option>
+            <div class="field"><label for="f-country">Country</label><input id="f-country" type="text" name="country" placeholder="e.g. Your Country"></div>
+            <div class="field"><label for="f-product">Product of Interest</label>
+              <select id="f-product" name="product"><option value="" selected disabled>Select a product or topic…</option><option>Worm Reducer</option>
 <option>Cast-Iron Worm Reducer</option>
 <option>Helical Gearbox</option>
 <option>Hypoid Gear Reducer</option>
@@ -540,8 +548,9 @@ h1,h2,h3{font-family:var(--serif);}
 <option>Other</option></select>
             </div>
           </div>
-          <div class="field" style="margin-bottom:22px;"><label>Message / Specification</label><textarea name="message" placeholder="Model, ratio, torque, mounting or other specification details..."></textarea></div>
+          <div class="field" style="margin-bottom:22px;"><label for="f-message">Message / Specification</label><textarea id="f-message" name="message" required placeholder="Model, ratio, torque, mounting or other specification details..."></textarea></div>
           <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <p class="form-note" style="font-size:14px;color:var(--muted);margin-top:14px;">Prefer WhatsApp? You can also message us directly through the contact channel below.</p>
         </form>
       </div>
@@ -679,42 +688,58 @@ h1,h2,h3{font-family:var(--serif);}
     resetTimer();
   }
 
-  // Inquiry form: leave FORMSPREE_ENDPOINT empty to use the WhatsApp fallback.
-  // Once a Formspree form is created, paste its endpoint here, e.g.
-  // "https://formspree.io/f/xxxxxxxx".
-  var FORMSPREE_ENDPOINT = "";
+  // Inquiry form -> FormSubmit relay. To: mpiao5353@outlook.com; CC: lisl1981@163.com, piaominjie1995@hotmail.com.
+  // After the inbox is confirmed, replace FORM_ENDPOINT with the masked alias: https://formsubmit.co/alias/xxxx
+  var FORM_ENDPOINT = "https://formsubmit.co/mpiao5353@outlook.com";
+  var FORM_MSG = {
+    en: { required: "Please fill in your name, email address and message.",
+          badEmail: "Please enter a valid email address.",
+          sent: "Thank you — your inquiry has been sent. We will reply shortly.",
+          error: "Sorry, the message could not be sent. Please contact us by WhatsApp or email instead." },
+    es: { required: "Complete su nombre, correo electrónico y mensaje.",
+          badEmail: "Ingrese un correo electrónico válido.",
+          sent: "Gracias: su consulta ha sido enviada. Le responderemos pronto.",
+          error: "No se pudo enviar el mensaje. Escríbanos por WhatsApp o correo electrónico." },
+    pt: { required: "Preencha seu nome, e-mail e mensagem.",
+          badEmail: "Informe um e-mail válido.",
+          sent: "Obrigado: sua solicitação foi enviada. Responderemos em breve.",
+          error: "Não foi possível enviar a mensagem. Fale conosco pelo WhatsApp ou e-mail." }
+  };
   var form = document.getElementById('inquiryForm');
   if (form) {
+    var statusEl = document.getElementById('formStatus');
+    function formMsg(key) {
+      var lang = document.documentElement.lang || 'en';
+      var dict = FORM_MSG[lang] || FORM_MSG.en;
+      return dict[key] || FORM_MSG.en[key];
+    }
+    function setStatus(key, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = formMsg(key);
+      statusEl.className = 'form-status ' + kind;
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v || '').trim(); });
-      if (!data.name && !data.message) { return; }
-      if (FORMSPREE_ENDPOINT) {
-        fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        }).then(function () {
-          form.reset();
-          alert('Thank you — your inquiry has been sent. We will reply shortly.');
-        }).catch(function () {
-          alert('Sorry, the message could not be sent. Please contact us by WhatsApp or email instead.');
-        });
-      } else {
-        var lines = [
-          'Hello, I would like to inquire about gear reducers.',
-          data.name ? 'Name: ' + data.name : '',
-          data.company ? 'Company: ' + data.company : '',
-          data.email ? 'Email: ' + data.email : '',
-          data.phone ? 'Phone/WhatsApp: ' + data.phone : '',
-          data.country ? 'Country: ' + data.country : '',
-          data.product ? 'Product of interest: ' + data.product : '',
-          data.message ? 'Message: ' + data.message : ''
-        ].filter(Boolean).join('\n');
-        var wa = 'https://wa.me/8619521479762?text=' + encodeURIComponent(lines);
-        window.open(wa, '_blank', 'noopener');
-      }
+      if (data._honey) { return; }
+      if (!data.name || !data.email || !data.message) { setStatus('required', 'err'); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { setStatus('badEmail', 'err'); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        form.reset();
+        setStatus('sent', 'ok');
+      }).catch(function () {
+        setStatus('error', 'err');
+      }).finally(function () {
+        if (btn) btn.disabled = false;
+      });
     });
   }
 
