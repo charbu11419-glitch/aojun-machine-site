@@ -322,6 +322,7 @@ h1,h2,h3{font-family:var(--serif);}
 .form-status{font-size:15.5px;font-weight:600;margin-top:14px;min-height:1.2em;}
 .form-status.ok{color:#1f8a4c;}
 .form-status.err{color:#d9532b;}
+.form-status.info{color:#11457e;}
 .form-status.warn{color:#b7791f;}
 .btn-spinner{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:btnspin .7s linear infinite;}
 @keyframes btnspin{to{transform:rotate(360deg);}}
@@ -671,17 +672,20 @@ h1,h2,h3{font-family:var(--serif);}
           badEmail: "Please enter a valid email address.",
           sending: "Sending…",
           sent: "Thank you — your inquiry has been sent. We will reply shortly.",
-          pending: "Your inquiry may still be processing. If you don't receive our reply, please contact us by email or WhatsApp." },
+          progress: "Thanks for your inquiry! Your message is being submitted. We'll follow up by email or WhatsApp shortly.",
+          failed: "We couldn't submit this message. Please contact us by email or WhatsApp instead." },
     es: { required: "Complete su nombre, empresa y correo electrónico.",
           badEmail: "Ingrese un correo electrónico válido.",
           sending: "Enviando…",
           sent: "Gracias: su consulta ha sido enviada. Le responderemos pronto.",
-          pending: "Es posible que su consulta aún se esté procesando. Si no recibe nuestra respuesta, escríbanos por correo o WhatsApp." },
+          progress: "¡Gracias por su consulta! Su mensaje se está enviando. Le responderemos por correo o WhatsApp en breve.",
+          failed: "No pudimos enviar este mensaje. Escríbanos por correo o WhatsApp." },
     pt: { required: "Preencha seu nome, empresa e e-mail.",
           badEmail: "Informe um e-mail válido.",
           sending: "Enviando…",
           sent: "Obrigado: sua solicitação foi enviada. Responderemos em breve.",
-          pending: "Sua solicitação pode ainda estar sendo processada. Se não receber nossa resposta, fale conosco por e-mail ou WhatsApp." }
+          progress: "Obrigado pela sua consulta! Sua mensagem está sendo enviada. Retornaremos por e-mail ou WhatsApp em breve.",
+          failed: "Não conseguimos enviar esta mensagem. Fale conosco por e-mail ou WhatsApp." }
   };
   var form = document.getElementById('inquiryForm');
   if (form) {
@@ -690,6 +694,8 @@ h1,h2,h3{font-family:var(--serif);}
     var btnLabel = btn ? btn.querySelector('.btn-label') : null;
     var sendingLabel = '';
     var submitting = false;
+    var INTERIM_MS = 3000;   // positive reassurance shown if the relay has not answered by 3s
+    var ABORT_MS = 20000;    // background keep-alive cap before the request is abandoned
     function formMsg(key) {
       var lang = document.documentElement.lang || 'en';
       var dict = FORM_MSG[lang] || FORM_MSG.en;
@@ -719,8 +725,12 @@ h1,h2,h3{font-family:var(--serif);}
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { setStatus('badEmail', 'err'); return; }
       submitting = true;
       setSending(true);
+      var settled = false;
       var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+      var abortTimer = controller ? setTimeout(function () { controller.abort(); }, ABORT_MS) : null;
+      var interimTimer = setTimeout(function () {
+        if (!settled) { setStatus('progress', 'info'); }
+      }, INTERIM_MS);
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -731,10 +741,13 @@ h1,h2,h3{font-family:var(--serif);}
         form.reset();
         setStatus('sent', 'ok');
       }).catch(function () {
-        // The relay may still have accepted and queued the inquiry; show a neutral caution instead of a definite failure.
-        setStatus('pending', 'warn');
+        // The relay may still have queued the inquiry, but after a real rejection/timeout/network failure
+        // the visitor is directed to email/WhatsApp. A timed-out relay can still deliver minutes later.
+        if (!settled) { setStatus('failed', 'err'); }
       }).finally(function () {
-        if (timer) clearTimeout(timer);
+        settled = true;
+        if (abortTimer) clearTimeout(abortTimer);
+        if (interimTimer) clearTimeout(interimTimer);
         submitting = false;
         setSending(false);
       });
