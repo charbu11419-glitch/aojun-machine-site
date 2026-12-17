@@ -1340,6 +1340,7 @@ h1,h2,h3{font-family:var(--serif);}
     var dict = I18N[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll(LANG_SEL).forEach(function (el) {
+      if (el.querySelector('*')) return; // composite control (e.g. button with label + spinner): let its inner child translate
       if (!el.dataset.orig) el.dataset.orig = el.textContent.trim();
       var orig = el.dataset.orig;
       el.textContent = (lang === 'en' || !dict || !dict[orig]) ? orig : dict[orig];
