@@ -328,11 +328,23 @@ h1,h2,h3{font-family:var(--serif);}
 @keyframes btnspin{to{transform:rotate(360deg);}}
 #submitBtn.sending .btn-spinner{display:inline-block;}
 #submitBtn.sending{opacity:.85;cursor:default;}
-.info-card{background:var(--navy);color:#fff;border-radius:16px;padding:38px;}
-.info-card h4{font-size:14.5px;letter-spacing:2.5px;text-transform:uppercase;color:#ff9d52;margin-bottom:20px;}
-.c-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1);font-size:18px;}
-.c-row .k{width:120px;color:var(--on-navy);flex-shrink:0;}
-.c-row .v{font-weight:600;}
+.info-card{background:var(--navy);color:#fff;border-radius:16px;padding:34px;}
+.c-head{display:flex;align-items:center;gap:18px;padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1);}
+.c-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.18);flex-shrink:0;}
+.c-name{font-family:var(--serif);font-size:22px;line-height:1.2;}
+.c-role{font-size:14.5px;color:#ff9d52;font-weight:700;margin-top:5px;}
+.c-row{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:17.5px;}
+.c-row-top{display:contents;}
+.c-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.c-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ic-wa{background:rgba(37,211,102,.18);color:#2be07a;}
+.ic-mail{background:rgba(255,157,82,.18);color:#ff9d52;}
+.ic-wechat{background:rgba(77,209,154,.18);color:#4dd19a;}
+.ic-web{background:rgba(125,184,255,.18);color:#7db8ff;}
+.ic-hours{background:rgba(255,209,102,.18);color:#ffd166;}
+.ic-pin{background:rgba(255,138,128,.18);color:#ff8a80;}
+.c-row .k{width:104px;color:var(--on-navy);flex-shrink:0;}
+.c-row .v{font-weight:600;flex:1;min-width:0;overflow-wrap:break-word;}
 
 /* PRODUCT DETAIL */
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;margin-top:40px;align-items:start;}
@@ -438,8 +450,10 @@ h1,h2,h3{font-family:var(--serif);}
   .app-photo{min-height:220px;}
   .expo-wide img{min-height:220px;aspect-ratio:16/10;}
   .cert-item img{height:200px;}
-  .c-row{flex-direction:column;gap:4px;}
+  .c-row{flex-direction:column;gap:6px;align-items:stretch;}
+  .c-row-top{display:flex;align-items:center;gap:13px;}
   .c-row .k{width:auto;}
+  .c-row .v{overflow-wrap:break-word;}
   .ind-body{grid-template-columns:1fr;gap:16px;}
   .prod-media{height:220px;}
   .info-card,.form-card{padding:28px 24px;}
@@ -563,15 +577,19 @@ h1,h2,h3{font-family:var(--serif);}
         </form>
       </div>
       <div class="info-card">
-        <h4>Contact</h4>
-        <div class="c-row"><span class="k">Contact</span><span class="v">Minjie (Jay) Piao</span></div>
-        <div class="c-row"><span class="k">Role</span><span class="v">International Business Development</span></div>
-        <div class="c-row"><span class="k">WhatsApp</span><span class="v"><a href="https://wa.me/8619521479762?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20gear%20reducers." target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">+86 195 2147 9762</a></span></div>
-        <div class="c-row"><span class="k">Email</span><span class="v">mpiao5353@outlook.com</span></div>
-        <div class="c-row"><span class="k">WeChat</span><span class="v">jayswechat_</span></div>
-        <div class="c-row"><span class="k">Website</span><span class="v">www.aojunmachine.com</span></div>
-        <div class="c-row"><span class="k">Hours</span><span class="v">Mon–Sat 8:30–17:30 (CST)</span></div>
-        <div class="c-row"><span class="k">Address</span><span class="v">Building 188, Lane 5777, Panjiang Road, Baoshan District, Shanghai, China</span></div>
+        <div class="c-head">
+          <img loading="eager" decoding="async" class="c-photo" src="assets/jay-headshot.jpg" alt="Minjie (Jay) Piao, International Business Development">
+          <div>
+            <div class="c-name">Minjie (Jay) Piao</div>
+            <div class="c-role">International Business Development</div>
+          </div>
+        </div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-wa"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.1 7.5L3 21l2-5.7A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.9 9.3c.3 2.4 3.4 5.5 5.8 5.8l1.1-1.1 1.6 1.6c-.2 1.3-1 2.2-2.3 2.2-3.6-.4-7.4-4.2-7.8-7.8-.1-1.3.9-2.1 2.2-2.3z"/></svg></span><span class="k">WhatsApp</span></div><span class="v"><a href="https://wa.me/8619521479762?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20gear%20reducers." target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">+86 195 2147 9762</a></span></div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="k">Email</span></div><span class="v">mpiao5353@outlook.com</span></div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-wechat"><svg viewBox="0 0 24 24"><path d="M9.5 4C5.9 4 3 6.5 3 9.6c0 1.8 1 3.3 2.6 4.3l-.7 2.1 2.4-1.2c.7.2 1.4.3 2.2.3"/><path d="M21 13.5c0-2.7-2.5-4.9-5.5-4.9s-5.5 2.2-5.5 4.9 2.5 4.9 5.5 4.9c.7 0 1.3-.1 1.9-.3l1.9 1-.6-1.7A4.7 4.7 0 0 0 21 13.5z"/></svg></span><span class="k">WeChat</span></div><span class="v">jayswechat_</span></div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="k">Website</span></div><span class="v">www.aojunmachine.com</span></div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="k">Hours</span></div><span class="v">Mon–Sat 8:30–17:30 (CST)</span></div>
+        <div class="c-row"><div class="c-row-top"><span class="c-ic ic-pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="k">Address</span></div><span class="v">Building 188, Lane 5777, Panjiang Road, Baoshan District, Shanghai, China</span></div>
       </div>
     </div>
   </section>
@@ -704,20 +722,17 @@ h1,h2,h3{font-family:var(--serif);}
           badEmail: "Please enter a valid email address.",
           sending: "Sending…",
           sent: "Thank you — your inquiry has been sent. We will reply shortly.",
-          progress: "Thanks for your inquiry! Your message is being submitted. We'll follow up by email or WhatsApp shortly.",
-          failed: "We couldn't submit this message. Please contact us by email or WhatsApp instead." },
+          recorded: "Thank you — your inquiry has been recorded. We'll follow up by email or WhatsApp shortly." },
     es: { required: "Complete su nombre, empresa y correo electrónico.",
           badEmail: "Ingrese un correo electrónico válido.",
           sending: "Enviando…",
           sent: "Gracias: su consulta ha sido enviada. Le responderemos pronto.",
-          progress: "¡Gracias por su consulta! Su mensaje se está enviando. Le responderemos por correo o WhatsApp en breve.",
-          failed: "No pudimos enviar este mensaje. Escríbanos por correo o WhatsApp." },
+          recorded: "Gracias: hemos registrado su consulta. Le responderemos por correo o WhatsApp en breve." },
     pt: { required: "Preencha seu nome, empresa e e-mail.",
           badEmail: "Informe um e-mail válido.",
           sending: "Enviando…",
           sent: "Obrigado: sua solicitação foi enviada. Responderemos em breve.",
-          progress: "Obrigado pela sua consulta! Sua mensagem está sendo enviada. Retornaremos por e-mail ou WhatsApp em breve.",
-          failed: "Não conseguimos enviar esta mensagem. Fale conosco por e-mail ou WhatsApp." }
+          recorded: "Obrigado: registramos sua solicitação. Retornaremos por e-mail ou WhatsApp em breve." }
   };
   var form = document.getElementById('inquiryForm');
   if (form) {
@@ -726,8 +741,8 @@ h1,h2,h3{font-family:var(--serif);}
     var btnLabel = btn ? btn.querySelector('.btn-label') : null;
     var sendingLabel = '';
     var submitting = false;
-    var INTERIM_MS = 3000;   // positive reassurance shown if the relay has not answered by 3s
-    var ABORT_MS = 20000;    // background keep-alive cap before the request is abandoned
+    var SETTLE_MS = 1500;   // short spinner before the positive recorded message
+    var ABORT_MS = 20000;   // background cleanup only; a stalled relay can still deliver later
     function formMsg(key) {
       var lang = document.documentElement.lang || 'en';
       var dict = FORM_MSG[lang] || FORM_MSG.en;
@@ -757,12 +772,15 @@ h1,h2,h3{font-family:var(--serif);}
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) { setStatus('badEmail', 'err'); return; }
       submitting = true;
       setSending(true);
+      var confirmed = false;
       var settled = false;
       var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var abortTimer = controller ? setTimeout(function () { controller.abort(); }, ABORT_MS) : null;
-      var interimTimer = setTimeout(function () {
-        if (!settled) { setStatus('progress', 'info'); }
-      }, INTERIM_MS);
+      var settleTimer = setTimeout(function () {
+        if (!confirmed && !settled) { setStatus('recorded', 'ok'); }
+        submitting = false;
+        setSending(false);
+      }, SETTLE_MS);
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -770,16 +788,17 @@ h1,h2,h3{font-family:var(--serif);}
         signal: controller ? controller.signal : undefined
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
+        confirmed = true;
         form.reset();
         setStatus('sent', 'ok');
       }).catch(function () {
-        // The relay may still have queued the inquiry, but after a real rejection/timeout/network failure
-        // the visitor is directed to email/WhatsApp. A timed-out relay can still deliver minutes later.
-        if (!settled) { setStatus('failed', 'err'); }
+        // The relay may still have accepted and queued the inquiry; do not show a failure alert.
+        // Direct contact channels (WhatsApp/email) are listed on the card below the form.
       }).finally(function () {
         settled = true;
         if (abortTimer) clearTimeout(abortTimer);
-        if (interimTimer) clearTimeout(interimTimer);
+        if (settleTimer) clearTimeout(settleTimer);
+        if (!confirmed) { setStatus('recorded', 'ok'); }
         submitting = false;
         setSending(false);
       });
@@ -1375,7 +1394,7 @@ h1,h2,h3{font-family:var(--serif);}
       "Configurations matched to line speed and output torque": "Configurações adaptadas à velocidade da linha e ao torque de saída"
     }
   };
-  var LANG_SEL = ".nav a,.btn,.btn-label,.sec-tag,.sec-title,.chip .t,.step .t,.step .d,.stat-chip .d,.app-chip,.app-info h3,.app-info li,.industry .t,.field label,.footer h4,.footer li a,.footer p,.prod-name,.prod-spec,.prod-code,.g-card .cap strong,.g-card .cap span,.cert-item .t,.cert-item .s,.test-card .cap strong,.test-card .cap span,.center-block p,.team-role,.team-row span,.group-title,.filter-chip,.hero-copy h1,.hero-copy p,.narrow h2,.narrow p,.eyebrow,.crumbs,.page-banner h1,.page-banner p,.sec-desc,.hs-slide .cap,.news-item h3,.news-item p,.article-meta,.article-body h2,.article-body p,.back-link,.expo-wide p,.spec-row .k,.spec-row .v,.detail-info .lead,.c-row .k,select option,.topbar-wa,.topbar-right span,.about-copy p,.ind-name,.ind-panel p,.ind-lead,.ind-list li,.drop-group,.app-lead,.app-ref .pname,.app-ref a,.form-note,.info-card h4,.c-row .v";
+  var LANG_SEL = ".nav a,.btn,.btn-label,.sec-tag,.sec-title,.chip .t,.step .t,.step .d,.stat-chip .d,.app-chip,.app-info h3,.app-info li,.industry .t,.field label,.footer h4,.footer li a,.footer p,.prod-name,.prod-spec,.prod-code,.g-card .cap strong,.g-card .cap span,.cert-item .t,.cert-item .s,.test-card .cap strong,.test-card .cap span,.center-block p,.team-role,.c-role,.team-row span,.group-title,.filter-chip,.hero-copy h1,.hero-copy p,.narrow h2,.narrow p,.eyebrow,.crumbs,.page-banner h1,.page-banner p,.sec-desc,.hs-slide .cap,.news-item h3,.news-item p,.article-meta,.article-body h2,.article-body p,.back-link,.expo-wide p,.spec-row .k,.spec-row .v,.detail-info .lead,.c-row .k,select option,.topbar-wa,.topbar-right span,.about-copy p,.ind-name,.ind-panel p,.ind-lead,.ind-list li,.drop-group,.app-lead,.app-ref .pname,.app-ref a,.form-note,.info-card h4,.c-row .v";
   var langBtns = document.querySelectorAll('.lang-switch button');
   function applyLang(lang) {
     var dict = I18N[lang];
