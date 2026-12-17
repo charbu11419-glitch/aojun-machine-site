@@ -324,7 +324,7 @@ h1,h2,h3{font-family:var(--serif);}
 .form-status.err{color:#d9532b;}
 .form-status.info{color:#11457e;}
 .form-status.warn{color:#b7791f;}
-.btn-spinner{display:none;width:17px;height:17px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:btnspin .7s linear infinite;}
+.btn-spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:btnspin .7s linear infinite;}
 @keyframes btnspin{to{transform:rotate(360deg);}}
 #submitBtn.sending .btn-spinner{display:inline-block;}
 #submitBtn.sending{opacity:.85;cursor:default;}
@@ -335,14 +335,11 @@ h1,h2,h3{font-family:var(--serif);}
 .c-role{font-size:14.5px;color:#ff9d52;font-weight:700;margin-top:5px;}
 .c-row{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);font-size:17.5px;}
 .c-row-top{display:contents;}
-.c-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.c-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.10);color:#d5e2f2;}
 .c-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.c-ic.ic-fill svg{fill:currentColor;stroke:none;}
 .ic-wa{background:rgba(37,211,102,.18);color:#2be07a;}
-.ic-mail{background:rgba(255,157,82,.18);color:#ff9d52;}
-.ic-wechat{background:rgba(77,209,154,.18);color:#4dd19a;}
-.ic-web{background:rgba(125,184,255,.18);color:#7db8ff;}
-.ic-hours{background:rgba(255,209,102,.18);color:#ffd166;}
-.ic-pin{background:rgba(255,138,128,.18);color:#ff8a80;}
+.ic-wechat{background:rgba(7,193,96,.18);color:#07C160;}
 .c-row .k{width:104px;color:var(--on-navy);flex-shrink:0;}
 .c-row .v{font-weight:600;flex:1;min-width:0;overflow-wrap:break-word;}
 
@@ -849,14 +846,17 @@ h1,h2,h3{font-family:var(--serif);}
       submitting = true;
       setSending(true);
       var confirmed = false;
-      var settled = false;
+      var requestDone = false;
+      var minDone = false;
       var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var abortTimer = controller ? setTimeout(function () { controller.abort(); }, ABORT_MS) : null;
-      var settleTimer = setTimeout(function () {
-        if (!confirmed && !settled) { setStatus('recorded', 'ok'); }
+      function finish() {
+        if (!requestDone || !minDone) return;
         submitting = false;
         setSending(false);
-      }, SETTLE_MS);
+        if (!confirmed) { setStatus('recorded', 'ok'); }
+      }
+      var minTimer = setTimeout(function () { minDone = true; finish(); }, SETTLE_MS);
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -871,12 +871,9 @@ h1,h2,h3{font-family:var(--serif);}
         // The relay may still have accepted and queued the inquiry; do not show a failure alert.
         // Direct contact channels (WhatsApp/email) are listed on the card below the form.
       }).finally(function () {
-        settled = true;
+        requestDone = true;
         if (abortTimer) clearTimeout(abortTimer);
-        if (settleTimer) clearTimeout(settleTimer);
-        if (!confirmed) { setStatus('recorded', 'ok'); }
-        submitting = false;
-        setSending(false);
+        finish();
       });
     });
   }
